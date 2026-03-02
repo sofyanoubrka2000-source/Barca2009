@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofyane | Barca Legends</title>
+    <style>
+        :root { --gold: #edbb00; --fcb-blue: #004d98; --fcb-red: #a50044; }
+        body { margin: 0; background: #050505; color: white; font-family: sans-serif; overflow-x: hidden; }
+
+        /* لوفي المتحرك */
+        .luffy-mascot {
+            position: fixed; bottom: 20px; right: 20px; width: 110px; z-index: 999;
+            filter: drop-shadow(0 0 10px var(--gold));
+            animation: luffyJump 2.5s infinite ease-in-out;
+            pointer-events: none; display: none;
+        }
+        @keyframes luffyJump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+
+        /* ستايل المحتوى */
+        .container { display: none; padding: 20px; max-width: 850px; margin: 0 auto; opacity: 0; transition: 1.5s; }
+        .history-item { margin-bottom: 60px; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); }
+        .history-item img { width: 100%; display: block; }
+        .description-box { padding: 25px; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); border-top: 3px solid var(--fcb-red); }
+        .description-box h3 { color: var(--gold); margin: 0 0 10px 0; }
+        
+        #intro { position: fixed; width: 100%; height: 100%; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; }
+        .enter-btn { background: linear-gradient(45deg, var(--fcb-blue), var(--fcb-red)); color: white; border: 1px solid var(--gold); padding: 15px 40px; border-radius: 50px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        <img src="sofyan.jpg" style="width:120px; height:120px; border-radius:50%; border:2px solid var(--gold); margin-bottom:20px;">
+        <button class="enter-btn" onclick="start()">دخول المتحف</button>
+    </div>
+
+    <img src="luffy.jpg" id="luffy" class="luffy-mascot">
+
+    <div class="container" id="main">
+        <h1 style="text-align:center; color:var(--gold); margin: 40px 0;">متحف البلوغرانا</h1>
+
+        <div class="history-item"><img src="barca1.jpg"><div class="description-box"><h3>بداية الحلم</h3><p>أولى خطوات الأسطورة ميسي.</p></div></div>
+        <div class="history-item"><img src="barca2.jpg"><div class="description-box"><h3>فلسفة كرويف</h3><p>الرجل الذي صنع هوية النادي.</p></div></div>
+        <div class="history-item"><img src="barca3.jpg"><div class="description-box"><h3>ملك الأبطال</h3><p>ميسي يعانق المجد القاري.</p></div></div>
+        <div class="history-item"><img src="barca4.jpg"><div class="description-box"><h3>ثلاثي MSN</h3><p>أقوى هجوم في تاريخ الكرة.</p></div></div>
+        <div class="history-item"><img src="barca5.jpg"><div class="description-box"><h3>سداسية البيرنابيو</h3><p>ليلة الـ 6-2 التاريخية.</p></div></div>
+        <div class="history-item"><img src="barca6.jpg"><div class="description-box"><h3>روح الفريق</h3><p>احتفالات المجد الجماعي.</p></div></div>
+
+        <footer style="text-align:center; padding:40px; color:var(--gold);">MES QUE UN CLUB &copy; سفيان 2026</footer>
+    </div>
+
+    <script>
+        function start() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('luffy').style.display = 'block';
+            let m = document.getElementById('main');
+            m.style.display = 'block';
+            setTimeout(() => { m.style.opacity = '1'; }, 100);
+        }
+    </script>
+</body>
+</html>
+
